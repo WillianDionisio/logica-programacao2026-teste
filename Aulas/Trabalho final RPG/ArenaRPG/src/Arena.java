@@ -1,5 +1,8 @@
+import java.util.ArrayList;
+
 public class Arena {
     private final Personagem[] lugares = new Personagem[10];
+    private final ArrayList<Personagem> personagensCadastrados = new ArrayList<>();
     private int totalDano, derrotadosGuerreiro, derrotadosBruxo, derrotadosArqueiro, derrotadosDragoes;
 
     public int buscar(String nome) {
@@ -16,15 +19,24 @@ public class Arena {
         return true;
     }
 
+    public boolean nomeJaCadastrado(String nome) {
+        if (nome == null) return false;
+        for (Personagem personagem : personagensCadastrados) {
+            if (personagem.getNome().equalsIgnoreCase(nome.trim())) return true;
+        }
+        return false;
+    }
+
     public void cadastrar(Personagem personagem) {
         if (personagem == null) throw new IllegalArgumentException("O personagem não pode ser nulo.");
-        if (buscar(personagem.getNome()) != -1) {
+        if (nomeJaCadastrado(personagem.getNome())) {
             System.out.println("Já existe um personagem com esse nome.");
             return;
         }
         for (int i = 0; i < lugares.length; i++) {
             if (lugares[i] == null) {
                 lugares[i] = personagem;
+                personagensCadastrados.add(personagem);
                 System.out.println(personagem.getNome() + " cadastrado na posição " + (i + 1) + ".");
                 System.out.println();
                 return;
@@ -42,6 +54,34 @@ public class Arena {
         if (arenaVazia) System.out.println("A arena está vazia.");
     }
 
+    public void listarTodos() {
+        if (personagensCadastrados.isEmpty()) {
+            System.out.println("Nenhum personagem cadastrado.");
+            return;
+        }
+
+        imprimirClasse("Guerreiros", Guerreiro.class);
+        imprimirClasse("Bruxos", Bruxo.class);
+        imprimirClasse("Arqueiros", Arqueiro.class);
+        imprimirClasse("Dragões", Dragões.class);
+    }
+
+    private void imprimirClasse(String titulo, Class<? extends Personagem> classe) {
+        ArrayList<Personagem> personagensDaClasse = new ArrayList<>();
+        for (Personagem personagem : personagensCadastrados) {
+            if (classe.isInstance(personagem)) personagensDaClasse.add(personagem);
+        }
+
+        System.out.println("=== " + titulo + " ===");
+        if (personagensDaClasse.isEmpty()) {
+            System.out.println("Nenhum cadastrado.");
+            return;
+        }
+        for (Personagem personagem : personagensDaClasse) {
+            System.out.println(personagem);
+        }
+    }
+
     public Personagem getPersonagem(int indice) {
         if (indice < 0 || indice >= lugares.length) throw new IndexOutOfBoundsException("Lugar fora da arena.");
         return lugares[indice];
@@ -57,6 +97,7 @@ public class Arena {
             System.out.println("Um personagem não pode atacar a si mesmo.");
             return;
         }
+
         Personagem atacante = lugares[indiceAtacante];
         Personagem alvo = lugares[indiceAlvo];
         int danoBase = atacante.calcularDano();

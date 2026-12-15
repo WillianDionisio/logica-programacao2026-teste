@@ -27,6 +27,9 @@ public class SistemaRPG {
                 case 5:
                     arena.relatorio();
                     break;
+                case 6:
+                    arena.listarTodos();
+                    break;
                 case 0:
                     System.out.println("Saindo da arena.");
                     break;
@@ -43,6 +46,7 @@ public class SistemaRPG {
         System.out.println("3 - Buscar personagem pelo nome");
         System.out.println("4 - Atacar");
         System.out.println("5 - Relatório da batalha");
+        System.out.println("6 - Listar todos os personagens");
         System.out.println("0 - Sair");
     }
 
@@ -64,7 +68,7 @@ public class SistemaRPG {
             nome = lerTexto(scanner, "Nome: ");
             if (nome.isEmpty()) {
                 System.out.println("O nome não pode ficar vazio.");
-            } else if (arena.buscar(nome) != -1) {
+            } else if (arena.nomeJaCadastrado(nome)) {
                 System.out.println("Já existe um personagem com esse nome.");
                 return;
             }
