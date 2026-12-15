@@ -45,6 +45,27 @@ public class Arena {
         System.out.println("Arena lotada.");
     }
 
+    public void excluir(String nome) {
+        if (nome != null) {
+            String nomeProcurado = nome.trim();
+            for (int i = 0; i < personagensCadastrados.size(); i++) {
+                Personagem personagem = personagensCadastrados.get(i);
+                if (personagem.getNome().equalsIgnoreCase(nomeProcurado)) {
+                    personagensCadastrados.remove(i);
+                    for (int j = 0; j < lugares.length; j++) {
+                        if (lugares[j] == personagem) {
+                            lugares[j] = null;
+                            break;
+                        }
+                    }
+                    System.out.println(personagem.getNome() + " foi excluído do cadastro.");
+                    return;
+                }
+            }
+        }
+        System.out.println("Personagem não encontrado.");
+    }
+
     public void listar() {
         boolean arenaVazia = true;
         for (int i = 0; i < lugares.length; i++) if (lugares[i] != null) {
